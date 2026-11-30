@@ -252,7 +252,8 @@ const gtx=lts.map(g=>{const tx=document.createElementNS('http://www.w3.org/2000/
 function R(el,x,y,w,h){w=Math.max(0,w);h=Math.max(0,h);el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('width',w);el.setAttribute('height',h);el.setAttribute('rx',Math.min(21,w/2,h/2))}
 function draw(T){
  const t=W(T);
- const s=kf(t,SIG);$('gb').setAttribute('stdDeviation',s);$('fx').setAttribute('filter',s>0.5?'url(#goo)':'none');
+ // arrotondamento (goo): dalla fine dei caratteri speciali resta fermo al valore di quel momento fino alla fine della motion
+ const GE0=SC.start+lts.length*SC.step+SC.dur,s=kf(T<GE0?t:W(GE0),SIG);$('gb').setAttribute('stdDeviation',s);$('fx').setAttribute('filter',s>0.5?'url(#goo)':'none');
  $('world').setAttribute('opacity',eo(seg(t,0,0.5)));
  const g=Math.pow(seg(t,FA,FB),2.2),xf=seg(t,DS,DS+0.04);$('lg').setAttribute('opacity',1-xf);$('pcs').setAttribute('opacity',xf);
  $('rot').setAttribute('transform',`rotate(${L(45,0,g)} ${PX} ${PY})`);
@@ -269,7 +270,9 @@ function draw(T){
  scr(gL,$('rot'),SC.start,T,0);
  const cm=eox(seg(t,DS,DS+0.6)),cx=L(LX,1789,cm),cy=L(LY,-350,cm),z=1.3;
  $('world').setAttribute('transform',`scale(${z})translate(${-cx},${-cy})`);
- const ge=GL.reduce((m,[c,d,a])=>{const u=(t-c)/d;if(u<0||u>=1)return m;return Math.max(m,(u<.2?u/.2:Math.pow((1-u)/.8,1.8))*a)},0);
+ // glitch analogico: a 0% quando finisce l'ultimo carattere speciale, con un raccordo di 0.1 s
+ const gk=cl((GE0-T)/0.1);
+ const ge=gk*GL.reduce((m,[c,d,a])=>{const u=(t-c)/d;if(u<0||u>=1)return m;return Math.max(m,(u<.2?u/.2:Math.pow((1-u)/.8,1.8))*a)},0);
  if(ge>0.01){$('svgs').style.filter='url(#iwarp)';const e=0.2*ge,sz=$('svgs').getBoundingClientRect().width/1056;
   $('iDisp').setAttribute('scale',(18*sz*ge).toFixed(2));
   $('iErode').setAttribute('values','0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 '+(4*e).toFixed(3)+' 0 '+(1-2.4*e).toFixed(3));
@@ -307,6 +310,10 @@ function draw(T){
   sv.style.transition='transform '+DROP+'ms cubic-bezier(.7,0,.2,1)';
   ov.style.transition='background-color '+DROP+'ms cubic-bezier(.5,0,.3,1)';
   sv.style.transform='translate('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px) scale('+k.toFixed(5)+')';
+  // mentre scende: da stondato al font originale, netto prima di arrivare sul titolo
+  const gb=$('gb'),s0=parseFloat(gb.getAttribute('stdDeviation'))||0,d0=performance.now();
+  (function sharpen(n){const e=eio(seg(n-d0,0,DROP*0.85)),v=s0*(1-e);gb.setAttribute('stdDeviation',v);
+   $('fx').setAttribute('filter',v>0.5?'url(#goo)':'none');if(e<1)raf=requestAnimationFrame(sharpen)})(d0);
   ov.style.backgroundColor='rgba(21,21,21,0)';
   timers.push(setTimeout(function(){
    root.classList.remove('intro');root.classList.add('intro-out');
