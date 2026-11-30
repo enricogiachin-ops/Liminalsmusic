@@ -164,10 +164,12 @@ a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outlin
 .man-no span { color: var(--accent); }
 
 .man-inner .firma {
+  max-width: 62ch;
   margin-top: clamp(56px, 8vh, 88px);
   line-height: 0;
+  color: var(--cream);
 }
-.firma-logo { display: block; width: clamp(120px, 14vw, 180px); height: auto; }
+.firma-logo { display: block; height: clamp(62px, 7vw, 100px); width: auto; aspect-ratio: 475 / 244; margin: 0 auto; }
 
 @media (max-width: 899px) {
   .man-no { grid-template-columns: 1fr; gap: 4px; }
