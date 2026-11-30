@@ -272,7 +272,8 @@ function draw(T){
  $('world').setAttribute('transform',`scale(${z})translate(${-cx},${-cy})`);
  // glitch analogico: a 0% quando finisce l'ultimo carattere speciale, con un raccordo di 0.1 s
  const gk=cl((GE0-T)/0.1);
- const ge=gk*GL.reduce((m,[c,d,a])=>{const u=(t-c)/d;if(u<0||u>=1)return m;return Math.max(m,(u<.2?u/.2:Math.pow((1-u)/.8,1.8))*a)},0);
+ const GAMT=0.5; // intensita glitch analogico (1 = originale)
+ const ge=GAMT*gk*GL.reduce((m,[c,d,a])=>{const u=(t-c)/d;if(u<0||u>=1)return m;return Math.max(m,(u<.2?u/.2:Math.pow((1-u)/.8,1.8))*a)},0);
  if(ge>0.01){$('svgs').style.filter='url(#iwarp)';const e=0.2*ge,sz=$('svgs').getBoundingClientRect().width/1056;
   $('iDisp').setAttribute('scale',(18*sz*ge).toFixed(2));
   $('iErode').setAttribute('values','0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 '+(4*e).toFixed(3)+' 0 '+(1-2.4*e).toFixed(3));
