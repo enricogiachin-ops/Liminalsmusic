@@ -28,17 +28,17 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <meta name="theme-color" content="#151515">
 
-<link rel="preload" href="assets/fonts/Outfit-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Bitcount-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-SemiBold.woff2') format('woff2'); font-weight:600; font-display:swap; }
-/* fallback con le metriche di Outfit: se il font arriva in ritardo, il cambio non sposta il testo */
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-SemiBold.woff2') format('woff2'); font-weight:600; font-display:swap; }
+/* fallback con le metriche di Outfit (identiche in Outfit Soft): se il font arriva in ritardo, il cambio non sposta il testo */
 @font-face { font-family:'Outfit Fallback'; src:local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust:98.8%; ascent-override:101.2%; descent-override:26.3%; line-gap-override:0%; }
 @font-face { font-family:'Satoshi'; src:url('assets/fonts/Satoshi-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
 @font-face { font-family:'Bitcount'; src:url('assets/fonts/Bitcount-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
@@ -74,7 +74,7 @@ header {
 }
 .brand { display:flex; align-items:center; gap:clamp(14px,3vw,28px); min-width:0; }
 .logo {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:600; font-size:20px;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:600; font-size:20px;
   letter-spacing:-0.03em; line-height:1; padding:12px 2px; margin:-12px -2px;
 }
 .back {
@@ -94,7 +94,7 @@ header {
 .pill:hover { color:var(--cream); border-color:var(--cream); }
 .pdf {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500; font-size:15px; letter-spacing:-0.01em;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500; font-size:15px; letter-spacing:-0.01em;
   color:var(--bg); background:var(--cream); border-radius:100px; padding:11px 20px; min-height:44px;
   transition:background .3s ease, color .3s ease, transform .3s ease; white-space:nowrap;
 }
@@ -110,12 +110,12 @@ main { max-width:var(--maxw); margin:0 auto; padding:clamp(120px,18vh,180px) var
 .kicker .sq { width:10px; height:10px; background:var(--accent); display:inline-block; flex-shrink:0; }
 
 h1 {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500;
   font-size:clamp(44px,5.2vw,78px); letter-spacing:-0.04em; line-height:0.92;
   margin:clamp(20px,3vh,32px) 0 clamp(12px,2vh,20px) -3px;
 }
 .sub {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:300;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:300;
   font-size:clamp(19px,2.6vw,26px); letter-spacing:-0.01em; color:var(--dim);
 }
 
@@ -131,18 +131,18 @@ h1 {
   font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--faint); margin-bottom:8px;
 }
 .spec span {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500; font-size:15px; letter-spacing:0.01em; text-transform:uppercase;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500; font-size:15px; letter-spacing:0.01em; text-transform:uppercase;
 }
 
 section { margin-top:clamp(72px,12vh,128px); }
 .shead { display:flex; align-items:baseline; gap:clamp(16px,3vw,28px); flex-wrap:wrap; margin-bottom:clamp(24px,4vh,40px); }
 .snum {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:300;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:300;
   font-size:clamp(56px,9vw,88px); line-height:0.9; letter-spacing:-0.04em; color:var(--accent);
 }
 .stitle-wrap { display:flex; flex-direction:column; gap:10px; min-width:0; }
 h2 {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500;
   font-size:clamp(26px,4.6vw,42px); letter-spacing:-0.02em; line-height:1.05; text-transform:uppercase;
 }
 .slabels {
@@ -150,7 +150,7 @@ h2 {
   font-family:'Bitcount',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--faint);
 }
 section p {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:300;
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:300;
   font-size:clamp(17px,2.2vw,21px); line-height:1.6; letter-spacing:-0.005em;
   max-width:62ch; margin-bottom:1.1em;
 }
@@ -162,7 +162,7 @@ section p:last-child { margin-bottom:0; }
   padding:clamp(20px,3vw,28px); display:flex; gap:clamp(16px,3vw,26px); align-items:flex-start;
 }
 .bnum {
-  font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:300; font-size:clamp(24px,3.4vw,32px);
+  font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:300; font-size:clamp(24px,3.4vw,32px);
   line-height:1; letter-spacing:-0.02em; color:var(--accent); flex-shrink:0; transform:translateY(3px);
 }
 .block b {
@@ -181,7 +181,7 @@ section p:last-child { margin-bottom:0; }
 .reflink img { width:clamp(60px,8vw,84px); aspect-ratio:1; object-fit:cover; flex-shrink:0; }
 .reflink .rt { display:flex; flex-direction:column; gap:5px; min-width:0; }
 .reflink .rl { font-family:'Bitcount',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream); display:flex; align-items:center; gap:7px; }
-.reflink .rn { font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(15.5px,2vw,19px); letter-spacing:-0.01em; line-height:1.2; }
+.reflink .rn { font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(15.5px,2vw,19px); letter-spacing:-0.01em; line-height:1.2; }
 .reflink .rs { font-size:13px; color:var(--dim); overflow-wrap:anywhere; }
 
 .contacts {
@@ -193,7 +193,7 @@ section p:last-child { margin-bottom:0; }
   display:block; font-family:'Bitcount',monospace; font-weight:400;
   font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--faint); margin-bottom:6px;
 }
-.contact span, .contact a { font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(16px,2.2vw,19px); letter-spacing:-0.01em; overflow-wrap:anywhere; }
+.contact span, .contact a { font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(16px,2.2vw,19px); letter-spacing:-0.01em; overflow-wrap:anywhere; }
 .contact a { border-bottom:1px solid var(--ghost); padding-bottom:2px; transition:color .25s ease, border-color .25s ease; }
 .contact a:hover { color:var(--accent); border-color:var(--accent); }
 
@@ -207,7 +207,7 @@ section p:last-child { margin-bottom:0; }
 /* ---------- footer (allineato a suono.html) ---------- */
 .footer { position:relative; z-index:1; padding:clamp(48px,7vh,88px) var(--pad-x) 36px; border-top:1px solid var(--ghost); }
 .footer .inner { max-width:var(--maxw); margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px,5vh,56px); }
-.footer-big { font-family:'Outfit','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(64px,13vw,180px); line-height:0.9; letter-spacing:-0.04em; margin-left:-4px; }
+.footer-big { font-family:'Outfit Soft','Outfit Fallback',sans-serif; font-weight:500; font-size:clamp(64px,13vw,180px); line-height:0.9; letter-spacing:-0.04em; margin-left:-4px; }
 .footer-row {
   display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px;
   font-family:'Bitcount',monospace; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--dim);

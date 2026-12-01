@@ -24,15 +24,15 @@
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <meta name="theme-color" content="#151515">
 
-<link rel="preload" href="assets/fonts/Outfit-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Medium.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-/* fallback con le metriche di Outfit: se il font arriva in ritardo, il cambio non sposta il testo */
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+/* fallback con le metriche di Outfit (identiche in Outfit Soft): se il font arriva in ritardo, il cambio non sposta il testo */
 @font-face { font-family:'Outfit Fallback'; src:local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust:98.8%; ascent-override:101.2%; descent-override:26.3%; line-gap-override:0%; }
 /* Outfit non ha la freccia diagonale: la prende da Satoshi Light, solo per quel carattere */
 @font-face { font-family:'Freccia'; src:url('assets/fonts/Satoshi-Freccia.woff2') format('woff2'); font-weight:300; font-display:swap; unicode-range: U+2197; }
@@ -57,7 +57,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--cream);
-  font-family: 'Outfit', 'Outfit Fallback', Arial, sans-serif;
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
@@ -217,7 +217,7 @@ button:hover, button:focus-visible { color: var(--accent); border-color: var(--a
 /* freccia diagonale sui link esterni: segnala che si apre un'altra pagina */
 .riferimenti a[target="_blank"]::after {
   content: "\2197";
-  font-family: 'Freccia', 'Outfit', 'Outfit Fallback', Arial, sans-serif;
+  font-family: 'Freccia', 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
   font-weight: 300;
   margin-left: .3em;
 }

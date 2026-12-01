@@ -25,15 +25,15 @@
 <meta name="theme-color" content="#151515">
 
 <link rel="preconnect" href="https://player-widget.mixcloud.com">
-<link rel="preload" href="assets/fonts/Outfit-Light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Outfit-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Medium.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
-/* fallback con le metriche di Outfit: se il font arriva in ritardo, il cambio non sposta il testo */
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+/* fallback con le metriche di Outfit (identiche in Outfit Soft): se il font arriva in ritardo, il cambio non sposta il testo */
 @font-face { font-family:'Outfit Fallback'; src:local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust:98.8%; ascent-override:101.2%; descent-override:26.3%; line-gap-override:0%; }
 
 :root {
@@ -56,7 +56,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--cream);
-  font-family: 'Outfit', 'Outfit Fallback', Arial, sans-serif;
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
