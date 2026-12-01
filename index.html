@@ -41,6 +41,8 @@
 <style>
 @font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
 @font-face { font-family:'Outfit'; src:url('assets/fonts/Outfit-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+/* fallback con le metriche di Outfit: se il font arriva in ritardo, il cambio non sposta il testo */
+@font-face { font-family:'Outfit Fallback'; src:local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust:98.8%; ascent-override:101.2%; descent-override:26.3%; line-gap-override:0%; }
 
 :root {
   --bg: #151515;
@@ -56,7 +58,7 @@ html, body { height: 100%; margin: 0; }
 body {
   background: var(--bg);
   color: var(--cream);
-  font-family: 'Outfit', Arial, sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', Arial, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
@@ -143,6 +145,8 @@ html.intro h1 { opacity:0; }
   .nx { filter: none; }
 }
 </style>
+<!-- navigazione istantanea: Chrome/Edge scaricano in anticipo la pagina su cui stai per cliccare -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -302,6 +306,14 @@ function draw(T){
  }
  function descend(){
   if(phase!==1)return;phase=2;clear();
+  // il punto d'arrivo si misura sul font vero: se Outfit non e ancora arrivato (rete lenta + tap immediato) lo aspetta, al massimo 1 s
+  const fs=document.fonts;
+  if(fs&&fs.check&&!fs.check('500 100px Outfit')){
+   const go=function(){if(phase===2)land()};
+   Promise.race([fs.load('500 100px Outfit'),new Promise(function(r){setTimeout(r,1000)})]).then(go,go);
+  }else land();
+ }
+ function land(){
   const ctm=$('world').getScreenCTM(),S=sv.getBoundingClientRect();
   const p=new DOMPoint(76,0).matrixTransform(ctm),q=new DOMPoint(1076,0).matrixTransform(ctm);
   const T=target(),k=T.fs/(q.x-p.x);
