@@ -219,11 +219,166 @@ h1.lockup { margin-left:-0.02em; }
   html { scroll-behavior:auto; }
   *, *::before, *::after { transition-duration:.01ms !important; }
 }
+
+.foot-r .lmn-piede { margin-top: .9em; }
 </style>
 <!-- navigazione istantanea: Chrome/Edge scaricano in anticipo la pagina su cui stai per cliccare -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
+
+<!-- CONSENSO COOKIE: identico su tutte le pagine (index, about, music, manifesto, contatti, pitch, privacy).
+     Unico servizio soggetto a consenso: player Mixcloud in music.html.
+     Scelta salvata nel browser (localStorage 'liminals-consenso'): rifiuto ricordato 6 mesi, consenso 12 mesi.
+     Se si aggiunge un servizio esterno (YouTube, analytics...): alzare V di 1 in tutte le pagine, il banner ricompare a tutti.
+     Lingua: italiano se il browser e in italiano, inglese negli altri casi. -->
+<style>
+html[data-lmn-lang="en"] .lmn-it { display: none !important; }
+html:not([data-lmn-lang="en"]) .lmn-en { display: none !important; }
+#lmn-consenso {
+  position: fixed;
+  z-index: 30;
+  left: calc(var(--margin, 24px) + env(safe-area-inset-left, 0px));
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .5 + env(safe-area-inset-bottom, 0px));
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 32px;
+  padding: 18px 46px 18px 22px;
+  background: rgba(21, 21, 21, .94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(254, 250, 239, .38);
+  color: #FEFAEF;
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  animation: lmn-entra .45s ease both;
+}
+#lmn-consenso[hidden] { display: none; }
+html.intro #lmn-consenso, html.intro-out #lmn-consenso { visibility: hidden; }
+@keyframes lmn-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#lmn-consenso p { margin: 0; max-width: 62ch; }
+#lmn-consenso a { color: #FEFAEF; text-decoration: none; font-weight: 400; transition: color .2s; }
+#lmn-consenso a:hover, #lmn-consenso a:focus-visible { color: #FF3B30; }
+#lmn-consenso .lmn-azioni { display: flex; gap: 22px; white-space: nowrap; }
+#lmn-consenso button {
+  margin: 0;
+  padding: 4px 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #FEFAEF;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: color .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#lmn-consenso button:hover, #lmn-consenso button:focus-visible { color: #FF3B30; }
+#lmn-consenso a:focus-visible, #lmn-consenso button:focus-visible { outline: 1px solid #FF3B30; outline-offset: 4px; }
+#lmn-consenso .lmn-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 30px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  #lmn-consenso { grid-template-columns: 1fr; padding: 16px 40px 16px 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lmn-consenso { animation: none; }
+}
+/* link /Privacy in fondo a ogni pagina */
+.lmn-privacy {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .45 + env(safe-area-inset-bottom, 0px));
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: rgba(254, 250, 239, .6);
+}
+.lmn-privacy:hover, .lmn-privacy:focus-visible { color: #FF3B30; }
+.pagina.lmn-spazio { padding-bottom: calc(var(--margin, 24px) + 28px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<div id="lmn-consenso" role="region" aria-label="Cookie" hidden>
+  <p><span class="lmn-it">Questo sito usa solo cookie tecnici. Il player di Mixcloud nella pagina Music installa cookie di terze parti e si carica solo se accetti. Puoi cambiare idea quando vuoi da <a href="privacy.html">/Privacy</a>.</span><span class="lmn-en">This site only uses technical cookies. The Mixcloud player on the Music page sets third-party cookies and only loads if you accept. You can change your mind anytime from <a href="privacy.html">/Privacy</a>.</span></p>
+  <div class="lmn-azioni">
+    <button type="button" data-lmn="si"><span class="lmn-it">/Accetta</span><span class="lmn-en">/Accept</span></button>
+    <button type="button" data-lmn="no"><span class="lmn-it">/Rifiuta</span><span class="lmn-en">/Decline</span></button>
+  </div>
+  <button type="button" class="lmn-x" data-lmn="no" aria-label="Chiudi e rifiuta / Close and decline">&times;</button>
+</div>
+<script>
+(function(){
+  var KEY = 'liminals-consenso', V = 1, GIORNO = 864e5;
+  var DURATA = { si: 365 * GIORNO, no: 182 * GIORNO };
+  var root = document.documentElement, box = document.getElementById('lmn-consenso'), mem = null;
+
+  /* lingua dal browser: italiano solo se la prima lingua e italiano */
+  var prima = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  root.setAttribute('data-lmn-lang', /^it\b/i.test(prima) ? 'it' : 'en');
+
+  function leggi(){
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY));
+      if (r && r.v === V && DURATA[r.s] && Date.now() - r.t < DURATA[r.s]) return r.s;
+    } catch (e) {}
+    return mem;
+  }
+  function scrivi(s){
+    mem = s;
+    try { localStorage.setItem(KEY, JSON.stringify({ v: V, s: s, t: Date.now() })); } catch (e) {}
+  }
+
+  var stato = leggi();
+  root.setAttribute('data-lmn-cookie', stato || 'nd');
+
+  function mostra(focus){
+    box.hidden = false;
+    if (focus) { var b = box.querySelector('[data-lmn="si"]'); if (b) b.focus(); }
+  }
+  function imposta(s){
+    s = s === 'si' ? 'si' : 'no';
+    scrivi(s); stato = s;
+    root.setAttribute('data-lmn-cookie', s);
+    box.hidden = true;
+    document.dispatchEvent(new CustomEvent('liminals:consenso', { detail: s }));
+  }
+
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lmn]');
+    if (b) imposta(b.getAttribute('data-lmn'));
+  });
+  /* qualsiasi elemento con data-lmn-apri riapre il banner (pagina privacy) */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-lmn-apri]')) { e.preventDefault(); mostra(true); }
+  });
+
+  window.LiminalsConsenso = { stato: function(){ return stato; }, imposta: imposta, apri: function(){ mostra(true); } };
+  if (!stato) mostra(false);
+})();
+</script>
+
 
 <!-- marchio Liminals, definito una volta e richiamato in copertina e nel piede -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -325,7 +480,7 @@ h1.lockup { margin-left:-0.02em; }
 
 <footer class="foot wrap">
   <a class="lockup" href="index.html" aria-label="Liminals, home"><svg viewBox="0 0 198 160" aria-hidden="true" focusable="false"><use href="#marchio"/></svg><span>Liminals</span></a>
-  <p class="foot-r"><span>Trieste</span><span data-t="foot">Selezione a due</span></p>
+  <p class="foot-r"><span>Trieste</span><span data-t="foot">Selezione a due</span><span class="lmn-piede"><a href="privacy.html">/Privacy</a></span></p>
 </footer>
 
 <script>

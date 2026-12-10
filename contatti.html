@@ -242,11 +242,167 @@ button:hover, button:focus-visible { color: var(--accent); border-color: var(--a
   .nx { filter: none; }
 }
 .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.nota-privacy { margin: 1.1em 0 0; font-size: .82em; font-weight: 300; line-height: 1.4; }
+.nota-privacy a { font-weight: 400; }
 </style>
 <!-- navigazione istantanea: Chrome/Edge scaricano in anticipo la pagina su cui stai per cliccare -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
+
+<!-- CONSENSO COOKIE: identico su tutte le pagine (index, about, music, manifesto, contatti, pitch, privacy).
+     Unico servizio soggetto a consenso: player Mixcloud in music.html.
+     Scelta salvata nel browser (localStorage 'liminals-consenso'): rifiuto ricordato 6 mesi, consenso 12 mesi.
+     Se si aggiunge un servizio esterno (YouTube, analytics...): alzare V di 1 in tutte le pagine, il banner ricompare a tutti.
+     Lingua: italiano se il browser e in italiano, inglese negli altri casi. -->
+<style>
+html[data-lmn-lang="en"] .lmn-it { display: none !important; }
+html:not([data-lmn-lang="en"]) .lmn-en { display: none !important; }
+#lmn-consenso {
+  position: fixed;
+  z-index: 30;
+  left: calc(var(--margin, 24px) + env(safe-area-inset-left, 0px));
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .5 + env(safe-area-inset-bottom, 0px));
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 32px;
+  padding: 18px 46px 18px 22px;
+  background: rgba(21, 21, 21, .94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(254, 250, 239, .38);
+  color: #FEFAEF;
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  animation: lmn-entra .45s ease both;
+}
+#lmn-consenso[hidden] { display: none; }
+html.intro #lmn-consenso, html.intro-out #lmn-consenso { visibility: hidden; }
+@keyframes lmn-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#lmn-consenso p { margin: 0; max-width: 62ch; }
+#lmn-consenso a { color: #FEFAEF; text-decoration: none; font-weight: 400; transition: color .2s; }
+#lmn-consenso a:hover, #lmn-consenso a:focus-visible { color: #FF3B30; }
+#lmn-consenso .lmn-azioni { display: flex; gap: 22px; white-space: nowrap; }
+#lmn-consenso button {
+  margin: 0;
+  padding: 4px 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #FEFAEF;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: color .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#lmn-consenso button:hover, #lmn-consenso button:focus-visible { color: #FF3B30; }
+#lmn-consenso a:focus-visible, #lmn-consenso button:focus-visible { outline: 1px solid #FF3B30; outline-offset: 4px; }
+#lmn-consenso .lmn-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 30px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  #lmn-consenso { grid-template-columns: 1fr; padding: 16px 40px 16px 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lmn-consenso { animation: none; }
+}
+/* link /Privacy in fondo a ogni pagina */
+.lmn-privacy {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .45 + env(safe-area-inset-bottom, 0px));
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: rgba(254, 250, 239, .6);
+}
+.lmn-privacy:hover, .lmn-privacy:focus-visible { color: #FF3B30; }
+.pagina.lmn-spazio { padding-bottom: calc(var(--margin, 24px) + 28px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<div id="lmn-consenso" role="region" aria-label="Cookie" hidden>
+  <p><span class="lmn-it">Questo sito usa solo cookie tecnici. Il player di Mixcloud nella pagina Music installa cookie di terze parti e si carica solo se accetti. Puoi cambiare idea quando vuoi da <a href="privacy.html">/Privacy</a>.</span><span class="lmn-en">This site only uses technical cookies. The Mixcloud player on the Music page sets third-party cookies and only loads if you accept. You can change your mind anytime from <a href="privacy.html">/Privacy</a>.</span></p>
+  <div class="lmn-azioni">
+    <button type="button" data-lmn="si"><span class="lmn-it">/Accetta</span><span class="lmn-en">/Accept</span></button>
+    <button type="button" data-lmn="no"><span class="lmn-it">/Rifiuta</span><span class="lmn-en">/Decline</span></button>
+  </div>
+  <button type="button" class="lmn-x" data-lmn="no" aria-label="Chiudi e rifiuta / Close and decline">&times;</button>
+</div>
+<script>
+(function(){
+  var KEY = 'liminals-consenso', V = 1, GIORNO = 864e5;
+  var DURATA = { si: 365 * GIORNO, no: 182 * GIORNO };
+  var root = document.documentElement, box = document.getElementById('lmn-consenso'), mem = null;
+
+  /* lingua dal browser: italiano solo se la prima lingua e italiano */
+  var prima = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  root.setAttribute('data-lmn-lang', /^it\b/i.test(prima) ? 'it' : 'en');
+
+  function leggi(){
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY));
+      if (r && r.v === V && DURATA[r.s] && Date.now() - r.t < DURATA[r.s]) return r.s;
+    } catch (e) {}
+    return mem;
+  }
+  function scrivi(s){
+    mem = s;
+    try { localStorage.setItem(KEY, JSON.stringify({ v: V, s: s, t: Date.now() })); } catch (e) {}
+  }
+
+  var stato = leggi();
+  root.setAttribute('data-lmn-cookie', stato || 'nd');
+
+  function mostra(focus){
+    box.hidden = false;
+    if (focus) { var b = box.querySelector('[data-lmn="si"]'); if (b) b.focus(); }
+  }
+  function imposta(s){
+    s = s === 'si' ? 'si' : 'no';
+    scrivi(s); stato = s;
+    root.setAttribute('data-lmn-cookie', s);
+    box.hidden = true;
+    document.dispatchEvent(new CustomEvent('liminals:consenso', { detail: s }));
+  }
+
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lmn]');
+    if (b) imposta(b.getAttribute('data-lmn'));
+  });
+  /* qualsiasi elemento con data-lmn-apri riapre il banner (pagina privacy) */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-lmn-apri]')) { e.preventDefault(); mostra(true); }
+  });
+
+  window.LiminalsConsenso = { stato: function(){ return stato; }, imposta: imposta, apri: function(){ mostra(true); } };
+  if (!stato) mostra(false);
+})();
+</script>
+
 
 <!-- EFFETTI INTERAZIONE: filtro SVG per il glitch analogico (identico su tutte le pagine) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -262,7 +418,7 @@ button:hover, button:focus-visible { color: var(--accent); border-color: var(--a
 
 <div class="fondo" aria-hidden="true"></div>
 
-<div class="pagina">
+<div class="pagina lmn-spazio">
   <header class="testata">
     <a class="marchio" href="index.html" aria-label="Liminals, home"><svg class="logo" viewBox="0 0 198 160" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 136.5 0.3 C 136.3 0.4, 135.7 0.7, 135.2 0.9 C 134.2 1.2, 134 1.5, 130.7 4.8 C 127.2 8.3, 121.6 13.9, 121 14.4 C 120.8 14.6, 120.2 15, 119.6 15.3 C 118.2 15.9, 117.3 15.9, 115.9 15.3 C 114.9 14.9, 114.9 14.8, 108.2 8.2 C 100.8 0.8, 101.3 1.2, 100.4 0.9 C 100.1 0.8, 99.6 0.6, 99.4 0.5 C 98.9 0.2, 98.5 0.2, 97.7 0.5 C 97.3 0.7, 96.7 0.9, 96.4 1 C 96 1.1, 94.7 2.3, 89.1 8 L 82.2 14.9 81.7 16 C 81.1 17.4, 81.1 17.9, 81.7 19.4 L 82.2 20.6 88.7 27.1 C 92.2 30.6, 95.3 33.7, 95.5 33.9 C 96 34.4, 96.6 36.2, 96.6 36.9 C 96.6 37.3, 96.5 37.9, 96.2 38.6 L 95.8 39.7 89.6 45.9 C 86.2 49.3, 83.2 52.2, 82.9 52.4 C 81.6 53.5, 78.9 53.5, 77.6 52.5 C 77.3 52.3, 74.1 49.1, 70.5 45.6 C 62.9 38, 63 38.1, 61 38.1 C 58.9 38.1, 61.7 35.4, 30 67.3 C 14.5 82.8, 1.7 95.6, 1.5 95.8 C 1.3 96.1, 1 96.6, 0.9 97 C 0.7 97.6, 0.5 98, 0.3 98.1 C -0.1 98.5, -0.1 99.1, 0.4 99.6 C 0.6 99.8, 0.8 100.2, 0.9 100.7 C 1.1 101.1, 1.3 101.6, 1.6 101.9 C 2.5 102.9, 56.6 157.1, 58 158.4 C 58.2 158.6, 58.8 158.9, 59.2 159.1 C 59.7 159.3, 60.3 159.5, 60.5 159.7 L 61 160 61.5 159.7 C 61.7 159.6, 62.3 159.3, 62.8 159.1 C 63.8 158.8, 64 158.5, 67.3 155.2 C 71.4 151.1, 76.5 146.1, 77 145.6 C 77.2 145.4, 77.9 145, 78.4 144.7 C 79.8 144.1, 80.8 144.1, 82.1 144.7 C 83 145.1, 83.3 145.4, 89.9 152 C 95.6 157.6, 96.9 158.9, 97.3 159 C 97.6 159.1, 98.1 159.3, 98.5 159.4 C 99.3 159.8, 99.3 159.8, 101 159.2 L 102.2 158.7 120.7 140.2 C 163.9 96.9, 196 64.7, 196.4 64.3 C 196.7 63.9, 197 63.4, 197.1 62.9 C 197.3 62.5, 197.5 62, 197.7 61.9 C 198.1 61.6, 198.1 60.7, 197.7 60.5 C 197.5 60.3, 197.3 60, 197.1 59.4 C 196.9 58.9, 196.7 58.4, 196.4 58.1 C 195.5 57.1, 141.3 2.9, 140.1 1.7 C 139.8 1.4, 139.2 1.1, 138.7 0.9 C 138.2 0.7, 137.6 0.4, 137.4 0.3 C 137 -0.1, 137 -0.1, 136.5 0.3 M 116.1 21.8 L 115.1 22.2 109.1 28.1 C 103.4 33.8, 103.2 34.1, 102.7 35.1 C 102 36.5, 102 37.5, 102.7 38.9 C 103.2 39.9, 101 37.6, 129.9 66.7 C 138.9 75.7, 139 75.8, 140 76.3 C 141.5 77, 142.4 77, 143.8 76.3 C 144.8 75.8, 145 75.6, 150.5 70.1 C 153.6 67, 156.3 64.3, 156.5 64 C 156.9 63.6, 157.5 61.8, 157.5 61.2 C 157.5 61, 157.4 60.3, 157.2 59.8 C 156.8 58.5, 157.1 58.9, 149.4 51.1 C 145.9 47.6, 141.6 43.3, 139.8 41.5 C 138 39.7, 135.5 37.2, 134.2 35.9 C 133 34.7, 129.6 31.3, 126.7 28.4 C 120.1 21.8, 120.6 22.2, 119.4 21.8 C 118.1 21.3, 117.4 21.3, 116.1 21.8 M 79 59.1 C 78.8 59.2, 78.4 59.3, 78.3 59.5 C 78.1 59.6, 77.8 59.8, 77.6 59.9 C 77.4 60, 75.5 61.8, 73.5 63.8 C 69.8 67.5, 42.2 95.2, 41.5 95.9 C 41.1 96.3, 40.5 98.1, 40.5 98.8 C 40.5 99.7, 41.1 101.3, 41.7 101.9 C 42.5 102.7, 75.7 136, 77.1 137.3 C 77.7 137.9, 79.4 138.6, 80.2 138.6 C 80.5 138.6, 81.2 138.4, 81.8 138.2 L 82.9 137.8 97 123.7 C 118.2 102.5, 118.9 101.8, 119.3 101 C 120.2 99.6, 120.2 98, 119.3 96.6 C 118.5 95.3, 83.8 60.5, 82.6 59.7 C 81.4 59, 80.3 58.8, 79 59.1"/></svg></a>
     <nav aria-label="Navigazione principale">
@@ -299,6 +455,7 @@ button:hover, button:focus-visible { color: var(--accent); border-color: var(--a
           <input type="text" name="sito" tabindex="-1" autocomplete="off">
         </div>
         <button type="submit">INVIA</button>
+        <p class="nota-privacy">Usiamo nome ed email solo per risponderti. <a href="privacy.html">/Informativa</a></p>
       </div>
     </form>
 
@@ -328,6 +485,7 @@ button:hover, button:focus-visible { color: var(--accent); border-color: var(--a
       </div>
     </section>
   </main>
+  <a class="lmn-privacy" href="privacy.html">/Privacy</a>
 </div>
 <!-- EFFETTI INTERAZIONE: identico su tutte le pagine.
      Passaggio del cursore = glitch analogico. Click/tap = numeri e simboli che si ricompongono. -->

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Privacy - Liminals</title>
+<meta name="description" content="Informativa privacy e cookie di liminalsmusic.com: chi tratta i dati, modulo contatti, fornitori, player Mixcloud, diritti.">
+<link rel="canonical" href="https://liminalsmusic.com/privacy.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liminalsmusic.com/privacy.html">
+<meta property="og:site_name" content="Liminals">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Privacy - Liminals">
+<meta property="og:description" content="Informativa privacy e cookie di liminalsmusic.com: chi tratta i dati, modulo contatti, fornitori, player Mixcloud, diritti.">
+<meta property="og:image" content="https://liminalsmusic.com/assets/img/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://liminalsmusic.com/assets/img/og-v2.jpg">
+
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta name="theme-color" content="#151515">
+
+<link rel="preload" href="assets/fonts/OutfitSoft-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/OutfitSoft-Medium.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Light.woff2') format('woff2'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Outfit Soft'; src:url('assets/fonts/OutfitSoft-Medium.woff2') format('woff2'); font-weight:500; font-display:swap; }
+/* fallback con le metriche di Outfit (identiche in Outfit Soft): se il font arriva in ritardo, il cambio non sposta il testo */
+@font-face { font-family:'Outfit Fallback'; src:local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust:98.8%; ascent-override:101.2%; descent-override:26.3%; line-gap-override:0%; }
+
+:root {
+  --bg: #151515;
+  --cream: #FEFAEF;
+  --accent: #FF3B30;
+  --margin: clamp(20px, 4vw, 60px);
+  --nav-size: clamp(21px, 1.75vw, 26px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* fondo: luce sgranata, si muove appena (fisso mentre il testo scorre) */
+.fondo {
+  position: fixed;
+  inset: -4%;
+  z-index: 0;
+  background: var(--bg) url('assets/img/bg-noise.jpg') 60% center / cover no-repeat;
+  background-image: image-set(url('assets/img/bg-noise.webp') type('image/webp'), url('assets/img/bg-noise.jpg') type('image/jpeg'));
+  animation: deriva 48s ease-in-out infinite alternate;
+}
+.fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 21, 21, .45);
+}
+@keyframes deriva {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-2%, 1.5%, 0) scale(1.05); }
+}
+
+a { color: var(--cream); text-decoration: none; transition: color .2s; }
+a:hover, a:focus-visible, a[aria-current="page"] { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* EFFETTI INTERAZIONE: warp analogico al passaggio (classe aggiunta dallo script) */
+.nx { filter: url(#warp-nav); }
+
+.pagina {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    calc(var(--margin) + env(safe-area-inset-top, 0px))
+    calc(var(--margin) + env(safe-area-inset-right, 0px))
+    calc(var(--margin) + env(safe-area-inset-bottom, 0px))
+    calc(var(--margin) + env(safe-area-inset-left, 0px));
+}
+
+/* testata: marchio a sinistra (torna alla home), nav a destra */
+.testata {
+  position: absolute;
+  top: calc(var(--margin) + env(safe-area-inset-top, 0px));
+  left: calc(var(--margin) + env(safe-area-inset-left, 0px));
+  right: calc(var(--margin) + env(safe-area-inset-right, 0px));
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: var(--nav-size);
+  line-height: 1.15;
+}
+.marchio { display: inline-block; line-height: 0; }
+.marchio .logo { display: block; height: calc(var(--nav-size) * 1.75); width: auto; }
+.testata ul { list-style: none; margin: 0; padding: 0; }
+.testata li a { display: inline-block; }
+
+/* contenuto: spaziature riprese dal manifesto online (versione settembre 2026) */
+.man {
+  padding-top: calc(96px + clamp(48px, 8vh, 96px));
+  padding-bottom: clamp(64px, 10vh, 120px);
+  display: flex;
+  justify-content: center;
+}
+.man-inner { width: 100%; max-width: 820px; }
+
+.man-title {
+  margin: 0 0 clamp(24px, 4vh, 40px) -3px;
+  font-weight: 500;
+  font-size: clamp(56px, 9.7vw, 112px);
+  line-height: .92;
+  letter-spacing: -0.02em;
+}
+
+.man-inner p { margin: 0; }
+.man-intro,
+.man-p {
+  max-width: 62ch;
+  font-weight: 300;
+  font-size: clamp(16px, 1.25vw, 17px);
+  line-height: 1.65;
+}
+.man-inner .man-intro { margin-bottom: 20px; }
+.man-inner .man-intro.ultimo { margin-bottom: clamp(48px, 7vh, 72px); }
+
+.man-sections { display: flex; flex-direction: column; gap: clamp(40px, 5vh, 56px); }
+.man-sec h2 {
+  margin: 0 0 16px;
+  font-weight: 500;
+  font-size: clamp(16px, 1.25vw, 17px);
+  line-height: 1.3;
+}
+.man-sec h2 span { color: var(--accent); }
+.man-inner .man-p { margin-bottom: 14px; }
+.man-inner .man-p:last-child { margin-bottom: 0; }
+
+.man-no {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 8px 24px;
+  justify-content: space-between;
+  max-width: 62ch;
+  margin: 8px 0 0;
+  padding: 16px 0;
+  list-style: none;
+  font-weight: 500;
+  font-size: clamp(16px, 1.25vw, 17px);
+  line-height: 1.3;
+}
+.man-no span { color: var(--accent); }
+
+.man-inner .firma {
+  max-width: 62ch;
+  margin-top: clamp(56px, 8vh, 88px);
+  line-height: 0;
+  color: var(--cream);
+}
+.firma-logo { display: block; height: calc(var(--nav-size) * 1.75); width: auto; aspect-ratio: 475 / 244; margin: 0 auto; }
+
+@media (max-width: 899px) {
+  .man-no { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 480px) {
+  .man-title { font-size: 16vw; margin-left: 0; }
+  .man-intro, .man-p, .man-sec h2, .man-no { font-size: 15.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo { animation: none; inset: 0; }
+  a { transition: none; }
+  .nx { filter: none; }
+}
+
+/* PRIVACY: lingua, elenchi, scelta cookie */
+.lang {
+  display: block; margin: 0 0 clamp(20px, 3vh, 32px) auto; padding: 4px 0;
+  background: none; border: 0; color: rgba(254, 250, 239, .45); font: inherit;
+  font-weight: 500; font-size: 14px; letter-spacing: .04em; cursor: pointer; transition: color .2s;
+}
+.lang .on { color: var(--cream); }
+.lang:hover, .lang:hover .on, .lang:focus-visible .on { color: var(--accent); }
+.man-p a, .lista a { font-weight: 400; }
+.lista {
+  max-width: 62ch; margin: 0 0 14px; padding: 0; list-style: none;
+  font-weight: 300; font-size: clamp(16px, 1.25vw, 17px); line-height: 1.65;
+}
+.lista li { position: relative; padding-left: 1.1em; margin-bottom: 8px; }
+.lista li::before { content: "/"; position: absolute; left: 0; color: var(--accent); }
+.scelta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px;
+  max-width: 62ch; margin-top: 22px !important;
+  font-weight: 300; font-size: clamp(16px, 1.25vw, 17px); line-height: 1.4;
+}
+.scelta b { font-weight: 400; }
+.scelta button {
+  margin: 0; padding: 0; background: none; border: 0; color: var(--cream);
+  font: inherit; font-weight: 400; cursor: pointer; transition: color .2s;
+}
+.scelta button:hover, .scelta button:focus-visible { color: var(--accent); }
+@media (max-width: 480px) { .lista, .scelta { font-size: 15.5px; } }
+</style>
+<!-- navigazione istantanea: Chrome/Edge scaricano in anticipo la pagina su cui stai per cliccare -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+<!-- CONSENSO COOKIE: identico su tutte le pagine (index, about, music, manifesto, contatti, pitch, privacy).
+     Unico servizio soggetto a consenso: player Mixcloud in music.html.
+     Scelta salvata nel browser (localStorage 'liminals-consenso'): rifiuto ricordato 6 mesi, consenso 12 mesi.
+     Se si aggiunge un servizio esterno (YouTube, analytics...): alzare V di 1 in tutte le pagine, il banner ricompare a tutti.
+     Lingua: italiano se il browser e in italiano, inglese negli altri casi. -->
+<style>
+html[data-lmn-lang="en"] .lmn-it { display: none !important; }
+html:not([data-lmn-lang="en"]) .lmn-en { display: none !important; }
+#lmn-consenso {
+  position: fixed;
+  z-index: 30;
+  left: calc(var(--margin, 24px) + env(safe-area-inset-left, 0px));
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .5 + env(safe-area-inset-bottom, 0px));
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px 32px;
+  padding: 18px 46px 18px 22px;
+  background: rgba(21, 21, 21, .94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(254, 250, 239, .38);
+  color: #FEFAEF;
+  font-family: 'Outfit Soft', 'Outfit Fallback', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  animation: lmn-entra .45s ease both;
+}
+#lmn-consenso[hidden] { display: none; }
+html.intro #lmn-consenso, html.intro-out #lmn-consenso { visibility: hidden; }
+@keyframes lmn-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#lmn-consenso p { margin: 0; max-width: 62ch; }
+#lmn-consenso a { color: #FEFAEF; text-decoration: none; font-weight: 400; transition: color .2s; }
+#lmn-consenso a:hover, #lmn-consenso a:focus-visible { color: #FF3B30; }
+#lmn-consenso .lmn-azioni { display: flex; gap: 22px; white-space: nowrap; }
+#lmn-consenso button {
+  margin: 0;
+  padding: 4px 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #FEFAEF;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: color .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#lmn-consenso button:hover, #lmn-consenso button:focus-visible { color: #FF3B30; }
+#lmn-consenso a:focus-visible, #lmn-consenso button:focus-visible { outline: 1px solid #FF3B30; outline-offset: 4px; }
+#lmn-consenso .lmn-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 30px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  #lmn-consenso { grid-template-columns: 1fr; padding: 16px 40px 16px 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lmn-consenso { animation: none; }
+}
+/* link /Privacy in fondo a ogni pagina */
+.lmn-privacy {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--margin, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--margin, 24px) * .45 + env(safe-area-inset-bottom, 0px));
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: rgba(254, 250, 239, .6);
+}
+.lmn-privacy:hover, .lmn-privacy:focus-visible { color: #FF3B30; }
+.pagina.lmn-spazio { padding-bottom: calc(var(--margin, 24px) + 28px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<div id="lmn-consenso" role="region" aria-label="Cookie" hidden>
+  <p><span class="lmn-it">Questo sito usa solo cookie tecnici. Il player di Mixcloud nella pagina Music installa cookie di terze parti e si carica solo se accetti. Puoi cambiare idea quando vuoi da <a href="privacy.html">/Privacy</a>.</span><span class="lmn-en">This site only uses technical cookies. The Mixcloud player on the Music page sets third-party cookies and only loads if you accept. You can change your mind anytime from <a href="privacy.html">/Privacy</a>.</span></p>
+  <div class="lmn-azioni">
+    <button type="button" data-lmn="si"><span class="lmn-it">/Accetta</span><span class="lmn-en">/Accept</span></button>
+    <button type="button" data-lmn="no"><span class="lmn-it">/Rifiuta</span><span class="lmn-en">/Decline</span></button>
+  </div>
+  <button type="button" class="lmn-x" data-lmn="no" aria-label="Chiudi e rifiuta / Close and decline">&times;</button>
+</div>
+<script>
+(function(){
+  var KEY = 'liminals-consenso', V = 1, GIORNO = 864e5;
+  var DURATA = { si: 365 * GIORNO, no: 182 * GIORNO };
+  var root = document.documentElement, box = document.getElementById('lmn-consenso'), mem = null;
+
+  /* lingua dal browser: italiano solo se la prima lingua e italiano */
+  var prima = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  root.setAttribute('data-lmn-lang', /^it\b/i.test(prima) ? 'it' : 'en');
+
+  function leggi(){
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY));
+      if (r && r.v === V && DURATA[r.s] && Date.now() - r.t < DURATA[r.s]) return r.s;
+    } catch (e) {}
+    return mem;
+  }
+  function scrivi(s){
+    mem = s;
+    try { localStorage.setItem(KEY, JSON.stringify({ v: V, s: s, t: Date.now() })); } catch (e) {}
+  }
+
+  var stato = leggi();
+  root.setAttribute('data-lmn-cookie', stato || 'nd');
+
+  function mostra(focus){
+    box.hidden = false;
+    if (focus) { var b = box.querySelector('[data-lmn="si"]'); if (b) b.focus(); }
+  }
+  function imposta(s){
+    s = s === 'si' ? 'si' : 'no';
+    scrivi(s); stato = s;
+    root.setAttribute('data-lmn-cookie', s);
+    box.hidden = true;
+    document.dispatchEvent(new CustomEvent('liminals:consenso', { detail: s }));
+  }
+
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lmn]');
+    if (b) imposta(b.getAttribute('data-lmn'));
+  });
+  /* qualsiasi elemento con data-lmn-apri riapre il banner (pagina privacy) */
+  document.addEventListener('click', function(e){
+    if (e.target.closest('[data-lmn-apri]')) { e.preventDefault(); mostra(true); }
+  });
+
+  window.LiminalsConsenso = { stato: function(){ return stato; }, imposta: imposta, apri: function(){ mostra(true); } };
+  if (!stato) mostra(false);
+})();
+</script>
+
+
+<!-- EFFETTI INTERAZIONE: filtro SVG per il glitch analogico (identico su tutte le pagine) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="warp-nav" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence id="turbN" type="turbulence" baseFrequency="0.004 0.12" numOctaves="1" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 1" result="m"/>
+    <feDisplacementMap id="dispN" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G" result="w"/>
+    <feTurbulence id="grainN" type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="g"/>
+    <feColorMatrix id="erodeN" in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0 1" result="ga"/>
+    <feComposite in="w" in2="ga" operator="in"/>
+  </filter>
+</svg>
+
+<div class="fondo" aria-hidden="true"></div>
+
+<div class="pagina">
+  <header class="testata">
+    <a class="marchio" href="index.html" aria-label="Liminals, home"><svg class="logo" viewBox="0 0 198 160" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M 136.5 0.3 C 136.3 0.4, 135.7 0.7, 135.2 0.9 C 134.2 1.2, 134 1.5, 130.7 4.8 C 127.2 8.3, 121.6 13.9, 121 14.4 C 120.8 14.6, 120.2 15, 119.6 15.3 C 118.2 15.9, 117.3 15.9, 115.9 15.3 C 114.9 14.9, 114.9 14.8, 108.2 8.2 C 100.8 0.8, 101.3 1.2, 100.4 0.9 C 100.1 0.8, 99.6 0.6, 99.4 0.5 C 98.9 0.2, 98.5 0.2, 97.7 0.5 C 97.3 0.7, 96.7 0.9, 96.4 1 C 96 1.1, 94.7 2.3, 89.1 8 L 82.2 14.9 81.7 16 C 81.1 17.4, 81.1 17.9, 81.7 19.4 L 82.2 20.6 88.7 27.1 C 92.2 30.6, 95.3 33.7, 95.5 33.9 C 96 34.4, 96.6 36.2, 96.6 36.9 C 96.6 37.3, 96.5 37.9, 96.2 38.6 L 95.8 39.7 89.6 45.9 C 86.2 49.3, 83.2 52.2, 82.9 52.4 C 81.6 53.5, 78.9 53.5, 77.6 52.5 C 77.3 52.3, 74.1 49.1, 70.5 45.6 C 62.9 38, 63 38.1, 61 38.1 C 58.9 38.1, 61.7 35.4, 30 67.3 C 14.5 82.8, 1.7 95.6, 1.5 95.8 C 1.3 96.1, 1 96.6, 0.9 97 C 0.7 97.6, 0.5 98, 0.3 98.1 C -0.1 98.5, -0.1 99.1, 0.4 99.6 C 0.6 99.8, 0.8 100.2, 0.9 100.7 C 1.1 101.1, 1.3 101.6, 1.6 101.9 C 2.5 102.9, 56.6 157.1, 58 158.4 C 58.2 158.6, 58.8 158.9, 59.2 159.1 C 59.7 159.3, 60.3 159.5, 60.5 159.7 L 61 160 61.5 159.7 C 61.7 159.6, 62.3 159.3, 62.8 159.1 C 63.8 158.8, 64 158.5, 67.3 155.2 C 71.4 151.1, 76.5 146.1, 77 145.6 C 77.2 145.4, 77.9 145, 78.4 144.7 C 79.8 144.1, 80.8 144.1, 82.1 144.7 C 83 145.1, 83.3 145.4, 89.9 152 C 95.6 157.6, 96.9 158.9, 97.3 159 C 97.6 159.1, 98.1 159.3, 98.5 159.4 C 99.3 159.8, 99.3 159.8, 101 159.2 L 102.2 158.7 120.7 140.2 C 163.9 96.9, 196 64.7, 196.4 64.3 C 196.7 63.9, 197 63.4, 197.1 62.9 C 197.3 62.5, 197.5 62, 197.7 61.9 C 198.1 61.6, 198.1 60.7, 197.7 60.5 C 197.5 60.3, 197.3 60, 197.1 59.4 C 196.9 58.9, 196.7 58.4, 196.4 58.1 C 195.5 57.1, 141.3 2.9, 140.1 1.7 C 139.8 1.4, 139.2 1.1, 138.7 0.9 C 138.2 0.7, 137.6 0.4, 137.4 0.3 C 137 -0.1, 137 -0.1, 136.5 0.3 M 116.1 21.8 L 115.1 22.2 109.1 28.1 C 103.4 33.8, 103.2 34.1, 102.7 35.1 C 102 36.5, 102 37.5, 102.7 38.9 C 103.2 39.9, 101 37.6, 129.9 66.7 C 138.9 75.7, 139 75.8, 140 76.3 C 141.5 77, 142.4 77, 143.8 76.3 C 144.8 75.8, 145 75.6, 150.5 70.1 C 153.6 67, 156.3 64.3, 156.5 64 C 156.9 63.6, 157.5 61.8, 157.5 61.2 C 157.5 61, 157.4 60.3, 157.2 59.8 C 156.8 58.5, 157.1 58.9, 149.4 51.1 C 145.9 47.6, 141.6 43.3, 139.8 41.5 C 138 39.7, 135.5 37.2, 134.2 35.9 C 133 34.7, 129.6 31.3, 126.7 28.4 C 120.1 21.8, 120.6 22.2, 119.4 21.8 C 118.1 21.3, 117.4 21.3, 116.1 21.8 M 79 59.1 C 78.8 59.2, 78.4 59.3, 78.3 59.5 C 78.1 59.6, 77.8 59.8, 77.6 59.9 C 77.4 60, 75.5 61.8, 73.5 63.8 C 69.8 67.5, 42.2 95.2, 41.5 95.9 C 41.1 96.3, 40.5 98.1, 40.5 98.8 C 40.5 99.7, 41.1 101.3, 41.7 101.9 C 42.5 102.7, 75.7 136, 77.1 137.3 C 77.7 137.9, 79.4 138.6, 80.2 138.6 C 80.5 138.6, 81.2 138.4, 81.8 138.2 L 82.9 137.8 97 123.7 C 118.2 102.5, 118.9 101.8, 119.3 101 C 120.2 99.6, 120.2 98, 119.3 96.6 C 118.5 95.3, 83.8 60.5, 82.6 59.7 C 81.4 59, 80.3 58.8, 79 59.1"/></svg></a>
+    <a href="index.html" data-back>/Indietro</a>
+  </header>
+
+  <main class="man">
+    <div class="man-inner">
+      <button class="lang" type="button" data-lmn-toggle aria-label="Lingua / Language"><span data-l="it">IT</span> / <span data-l="en">EN</span></button>
+
+      <!-- ITALIANO -->
+      <div class="lmn-it" lang="it">
+        <h1 class="man-title">Privacy</h1>
+        <p class="man-intro ultimo">Informativa privacy e cookie di liminalsmusic.com. Aggiornata all'11 dicembre 2026.</p>
+
+        <div class="man-sections">
+          <section class="man-sec">
+            <h2><span>/</span>Chi tratta i tuoi dati</h2>
+            <p class="man-p">Enrico Giachin e Matteo Savino curano insieme il progetto Liminals, a Trieste, e sono contitolari del trattamento. Per qualsiasi richiesta scrivi a <a href="mailto:hello@liminalsmusic.com">hello@liminalsmusic.com</a>.</p>
+            <p class="man-p">Tra loro hanno stabilito chi si occupa di cosa: il contenuto essenziale di questo accordo è disponibile su richiesta. Puoi esercitare i tuoi diritti nei confronti di ciascuno dei due.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Navigazione</h2>
+            <p class="man-p">Quando visiti il sito, il server che lo ospita registra i dati tecnici della richiesta: indirizzo IP, browser, pagina visitata, data e ora. Servono solo a far funzionare il sito e a proteggerlo da abusi (legittimo interesse, art. 6.1.f GDPR) e il fornitore li conserva per poco tempo. Non usiamo analytics e non tracciamo le visite.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Modulo contatti</h2>
+            <p class="man-p">Raccogliamo nome, email e testo del messaggio, solo per leggerlo e risponderti.</p>
+            <p class="man-p">La base giuridica dipende dal tipo di messaggio. Se ci scrivi per un ingaggio o una collaborazione è la tua richiesta (art. 6.1.b GDPR). Negli altri casi è il nostro legittimo interesse a rispondere a chi ci scrive (art. 6.1.f).</p>
+            <p class="man-p">I tre campi sono necessari: senza, il messaggio non parte. In alternativa puoi scrivere direttamente a hello@liminalsmusic.com.</p>
+            <p class="man-p">Teniamo i messaggi per il tempo necessario a gestire la richiesta e al massimo 24 mesi dall'ultimo scambio, salvo un rapporto in corso o un obbligo di legge.</p>
+            <p class="man-p">Non usiamo i tuoi dati per newsletter, pubblicità o profilazione e non li cediamo a nessuno.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Fornitori che trattano i dati per nostro conto</h2>
+            <ul class="lista">
+              <li>Vercel Inc. (USA): ospita il sito e la funzione che invia il modulo.</li>
+              <li>Plus Five Five Inc., cioè Resend (USA): consegna il messaggio alla nostra casella e conserva email e registri per 30 giorni.</li>
+              <li>Zoho Corporation B.V. (Paesi Bassi): ospita la casella hello@, con dati nei data center dell'Unione europea. Per l'assistenza tecnica il personale del gruppo Zoho può accedervi anche da fuori dello Spazio economico europeo, con clausole contrattuali standard.</li>
+            </ul>
+            <p class="man-p">Vercel e Resend aderiscono al Data Privacy Framework UE-USA. Ai trasferimenti si applicano anche le clausole contrattuali standard previste nei loro accordi sul trattamento dei dati.</p>
+          </section>
+
+          <section class="man-sec" id="cookie">
+            <h2><span>/</span>Cookie</h2>
+            <p class="man-p">Il sito non installa cookie di profilazione. Nel tuo browser (localStorage) salviamo solo la scelta che hai fatto sul banner, così non te lo riproponiamo a ogni pagina. Eventuali cookie tecnici del fornitore di hosting servono solo alla sicurezza.</p>
+            <p class="man-p">Il player Mixcloud nella pagina Music è un servizio di terze parti. Quando si carica, Mixcloud Ltd (Londra, Regno Unito) riceve il tuo indirizzo IP e può installare cookie, come titolare autonomo e secondo la sua informativa: <a href="https://www.mixcloud.com/privacy/" target="_blank" rel="noopener">mixcloud.com/privacy</a>. Il Regno Unito è coperto da una decisione di adeguatezza della Commissione europea.</p>
+            <p class="man-p">Il player si carica solo se accetti dal banner o premi /Attiva player. Se rifiuti, puoi comunque ascoltare i set direttamente su Mixcloud.</p>
+            <p class="man-p">Ricordiamo il rifiuto per 6 mesi e il consenso per 12 mesi. Revocare il consenso non rende illecito quello che è avvenuto prima.</p>
+            <p class="scelta"><span class="stato">Scelta attuale: <b data-stato-it>nessuna</b></span><button type="button" data-lmn-apri>/Cambia scelta cookie</button></p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>I tuoi diritti</h2>
+            <p class="man-p">Scrivendo a hello@liminalsmusic.com puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei tuoi dati, e puoi opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Rispondiamo entro un mese.</p>
+            <p class="man-p">Se pensi che il trattamento violi il GDPR puoi presentare reclamo al Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Modifiche</h2>
+            <p class="man-p">Se cambia qualcosa aggiorniamo questa pagina e la data in alto.</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <div class="lmn-en" lang="en">
+        <h1 class="man-title">Privacy</h1>
+        <p class="man-intro ultimo">Privacy and cookie notice for liminalsmusic.com. Last updated 11 December 2026.</p>
+
+        <div class="man-sections">
+          <section class="man-sec">
+            <h2><span>/</span>Who handles your data</h2>
+            <p class="man-p">Enrico Giachin and Matteo Savino run the Liminals project together in Trieste and are joint controllers. For any request write to <a href="mailto:hello@liminalsmusic.com">hello@liminalsmusic.com</a>.</p>
+            <p class="man-p">They have agreed between them who handles what: the essence of that arrangement is available on request. You can exercise your rights against either of them.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Browsing</h2>
+            <p class="man-p">When you visit the site, the hosting server records technical request data: IP address, browser, page visited, date and time. This data is used only to run the site and protect it from abuse (legitimate interest, Art. 6(1)(f) GDPR) and the provider keeps it for a short time. We use no analytics and do not track visits.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Contact form</h2>
+            <p class="man-p">We collect your name, email and message, only to read it and reply.</p>
+            <p class="man-p">The legal basis depends on the message. If you write about a booking or a collaboration, it is your request (Art. 6(1)(b) GDPR). Otherwise it is our legitimate interest in replying to people who write to us (Art. 6(1)(f)).</p>
+            <p class="man-p">All three fields are required: without them the message is not sent. You can also write directly to hello@liminalsmusic.com.</p>
+            <p class="man-p">We keep messages as long as needed to handle the request and no longer than 24 months after the last exchange, unless an ongoing relationship or a legal obligation requires otherwise.</p>
+            <p class="man-p">We do not use your data for newsletters, advertising or profiling, and we do not share it with anyone.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Providers processing data on our behalf</h2>
+            <ul class="lista">
+              <li>Vercel Inc. (USA): hosts the site and the function that sends the form.</li>
+              <li>Plus Five Five Inc., that is Resend (USA): delivers the message to our inbox and keeps emails and logs for 30 days.</li>
+              <li>Zoho Corporation B.V. (Netherlands): hosts the hello@ mailbox, with data in EU data centres. For technical support, Zoho group staff may also access it from outside the European Economic Area, under standard contractual clauses.</li>
+            </ul>
+            <p class="man-p">Vercel and Resend take part in the EU-US Data Privacy Framework. The standard contractual clauses in their data processing agreements also apply to these transfers.</p>
+          </section>
+
+          <section class="man-sec" id="cookies">
+            <h2><span>/</span>Cookies</h2>
+            <p class="man-p">The site sets no profiling cookies. In your browser (localStorage) we only save the choice you made on the banner, so it does not show up on every page. Any technical cookies set by the hosting provider are used for security only.</p>
+            <p class="man-p">The Mixcloud player on the Music page is a third-party service. When it loads, Mixcloud Ltd (London, UK) receives your IP address and may set cookies, as an independent controller and under its own policy: <a href="https://www.mixcloud.com/privacy/" target="_blank" rel="noopener">mixcloud.com/privacy</a>. The UK is covered by a European Commission adequacy decision.</p>
+            <p class="man-p">The player only loads if you accept on the banner or press /Enable player. If you decline, you can still listen to the sets directly on Mixcloud.</p>
+            <p class="man-p">We remember a refusal for 6 months and consent for 12 months. Withdrawing consent does not affect what happened before.</p>
+            <p class="scelta"><span class="stato">Current choice: <b data-stato-en>none</b></span><button type="button" data-lmn-apri>/Change cookie choice</button></p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Your rights</h2>
+            <p class="man-p">By writing to hello@liminalsmusic.com you can ask to access, correct, delete, restrict or port your data, and you can object to processing based on legitimate interest (Arts. 15-22 GDPR). We reply within one month.</p>
+            <p class="man-p">If you believe the processing breaches the GDPR you can complain to the Italian supervisory authority, the Garante per la protezione dei dati personali: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>.</p>
+          </section>
+
+          <section class="man-sec">
+            <h2><span>/</span>Changes</h2>
+            <p class="man-p">If anything changes we update this page and the date at the top.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- EFFETTI INTERAZIONE: identico su tutte le pagine.
+     Passaggio del cursore = glitch analogico. Click/tap = numeri e simboli che si ricompongono. -->
+<script>
+(function(){
+  var root = document.documentElement;
+  /* indietro: se si arriva da una pagina del sito torna li, altrimenti alla home */
+  var back = document.querySelector('[data-back]');
+  if (back) back.addEventListener('click', function(e){
+    try {
+      if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+        e.preventDefault(); e.stopImmediatePropagation(); history.back();
+      }
+    } catch (err) {}
+  }, true);
+  /* lingua: parte da quella del browser (impostata dal banner), il tasto la inverte */
+  var tg = document.querySelector('[data-lmn-toggle]');
+  function segna(){
+    var l = root.getAttribute('data-lmn-lang') === 'en' ? 'en' : 'it';
+    root.lang = l;
+    tg.querySelectorAll('[data-l]').forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-l') === l); });
+  }
+  tg.addEventListener('click', function(){
+    root.setAttribute('data-lmn-lang', root.getAttribute('data-lmn-lang') === 'en' ? 'it' : 'en');
+    segna();
+  });
+  segna();
+  /* scelta cookie attuale */
+  var NOMI = { it: { si: 'accettati', no: 'rifiutati', nd: 'nessuna' }, en: { si: 'accepted', no: 'declined', nd: 'none' } };
+  function stato(){
+    var s = (window.LiminalsConsenso && LiminalsConsenso.stato()) || 'nd';
+    document.querySelector('[data-stato-it]').textContent = NOMI.it[s];
+    document.querySelector('[data-stato-en]').textContent = NOMI.en[s];
+  }
+  document.addEventListener('liminals:consenso', stato);
+  stato();
+})();
+</script>
+<script>
+(function(){
+  var SEL = 'a[href], button';           /* tutto ciò che è interagibile */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* hover: warp orizzontale + grana che erode la lettera */
+  var HOVER = { warp:5, erode:0.4, duration:600, peak:0.2 };
+  var dispN = document.getElementById('dispN'), turbN = document.getElementById('turbN');
+  var grainN = document.getElementById('grainN'), erodeN = document.getElementById('erodeN');
+  var hToken = 0, hActive = null;
+
+  function hoverFx(el){
+    if(reduce.matches) return;
+    if(hActive && hActive !== el) hActive.classList.remove('nx');
+    hActive = el;
+    var my = ++hToken, start = performance.now(), frame = 0;
+    el.classList.add('nx');
+    function tick(now){
+      if(my !== hToken) return;
+      var t = (now - start) / HOVER.duration;
+      if(t >= 1){ el.classList.remove('nx'); dispN.setAttribute('scale', 0); return; }
+      var env = t < HOVER.peak ? t / HOVER.peak : Math.pow((1 - t) / (1 - HOVER.peak), 1.8);
+      var e = HOVER.erode * env;
+      dispN.setAttribute('scale', (HOVER.warp * env).toFixed(2));
+      erodeN.setAttribute('values', '0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 ' + (4 * e).toFixed(3) + ' 0 ' + (1 - 2.4 * e).toFixed(3));
+      if(frame++ % 3 === 0){
+        turbN.setAttribute('seed', Math.floor(Math.random() * 200));
+        grainN.setAttribute('seed', Math.floor(Math.random() * 200));
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  document.querySelectorAll(SEL).forEach(function(el){
+    el.addEventListener('pointerenter', function(e){ if(e.pointerType !== 'touch') hoverFx(el); });
+    el.addEventListener('focus', function(){ if(el.matches(':focus-visible')) hoverFx(el); });
+  });
+
+  /* click: le lettere diventano numeri e simboli, poi si ricompongono */
+  var CLICK = { coverage:0.6, duration:300, tick:55 };
+  var GLYPHS = '0123456789#%&@$*+=/\\|<>?!§¤';
+  var NAV_DELAY = 250;                   /* ms prima di cambiare pagina, per far vedere l'effetto */
+
+  function glitchText(el){
+    if(reduce.matches || el.children.length) return;   /* solo elementi di puro testo */
+    if(el._gl) el._gl.cancel();
+    var orig = el.textContent.trim();
+    el.textContent = orig;
+    var tn = el.firstChild;
+    if(!tn || tn.nodeType !== 3) return;
+    var range = document.createRange(), widths = [], i;
+    for(i = 0; i < orig.length; i++){ range.setStart(tn, i); range.setEnd(tn, i + 1); widths.push(range.getBoundingClientRect().width); }
+    el.setAttribute('aria-label', orig);
+    var frag = document.createDocumentFragment(), chars = [], word = null;
+    for(i = 0; i < orig.length; i++){
+      var c = orig.charAt(i);
+      if(c === ' '){ word = null; frag.appendChild(document.createTextNode(' ')); continue; }
+      if(!word){ word = document.createElement('span'); word.style.whiteSpace = 'nowrap'; word.setAttribute('aria-hidden', 'true'); frag.appendChild(word); }
+      var sp = document.createElement('span');
+      sp.style.cssText = 'display:inline-flex;justify-content:center;width:' + widths[i] + 'px';
+      sp.textContent = c;
+      word.appendChild(sp);
+      chars.push({ el:sp, ch:c, at: Math.random() < CLICK.coverage ? (0.25 + Math.random() * 0.75) * CLICK.duration : 0 });
+    }
+    el.textContent = '';
+    el.appendChild(frag);
+    var start = performance.now(), last = 0, raf = 0, done = false;
+    function finish(){
+      if(done) return;
+      done = true; cancelAnimationFrame(raf);
+      el.textContent = orig; el.removeAttribute('aria-label'); el._gl = null;
+    }
+    el._gl = { cancel: finish };
+    function tick(now){
+      if(done) return;
+      var t = now - start;
+      if(t >= CLICK.duration){ finish(); return; }
+      if(now - last >= CLICK.tick){
+        last = now;
+        chars.forEach(function(o){
+          o.el.textContent = (t >= o.at || Math.random() > 0.8) ? o.ch : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
+        });
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest(SEL);
+    if(!t) return;
+    glitchText(t);
+    var a = t.closest('a');
+    if(a && a.getAttribute('href') && !a.target && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !reduce.matches){
+      e.preventDefault();
+      var href = a.href;
+      setTimeout(function(){ location.href = href; }, NAV_DELAY);
+    }
+  });
+
+  /* tornando indietro col browser, nessun testo resta a metà effetto */
+  window.addEventListener('pageshow', function(){
+    document.querySelectorAll(SEL).forEach(function(el){ if(el._gl) el._gl.cancel(); el.classList.remove('nx'); });
+  });
+})();
+</script>
+</body>
+</html>
